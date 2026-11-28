@@ -18,6 +18,7 @@ import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class GlobalErrorController {
+    // Gestiona recursos no encontrados
     @ExceptionHandler(RecursoNoEncontradoException.class)
     public ProblemDetail recursoNoEncontrado(
             RecursoNoEncontradoException e,
@@ -26,6 +27,7 @@ public class GlobalErrorController {
         return construir(HttpStatus.NOT_FOUND, "El recurso no existe", e.getMessage(), request);
     }
 
+    // Gestiona errores de reglas de negocio
     @ExceptionHandler(ReglaNegocioException.class)
     public ProblemDetail reglaNegocio(
             ReglaNegocioException e,
@@ -39,6 +41,7 @@ public class GlobalErrorController {
         );
     }
 
+    // Gestiona respuestas con estado HTTP
     @ExceptionHandler(ResponseStatusException.class)
     public ProblemDetail respuestaEstado(
             ResponseStatusException e,
@@ -54,6 +57,7 @@ public class GlobalErrorController {
         return problemDetail;
     }
 
+    // Gestiona campos con validación incorrecta
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail argumentosNoValidos(
             MethodArgumentNotValidException e,
@@ -68,6 +72,7 @@ public class GlobalErrorController {
         return construir(HttpStatus.BAD_REQUEST, "Solicitud incorrecta", detalle, request);
     }
 
+    // Gestiona JSON mal formado o de tipo incorrecto
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ProblemDetail cuerpoNoLegible(HttpServletRequest request) {
         return construir(
@@ -78,6 +83,7 @@ public class GlobalErrorController {
         );
     }
 
+    // Gestiona tipos de parámetros incorrectos
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ProblemDetail tipoParametroIncorrecto(
             MethodArgumentTypeMismatchException e,
@@ -94,6 +100,7 @@ public class GlobalErrorController {
         return construir(HttpStatus.BAD_REQUEST, "Solicitud incorrecta", detalle, request);
     }
 
+    // Construye una respuesta de error estándar
     private ProblemDetail construir(
             HttpStatus status,
             String titulo,

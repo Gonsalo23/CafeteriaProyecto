@@ -36,6 +36,7 @@ public class PedidoController {
 
     private final IPedidoServicio pedidoServicio;
 
+    // Crea un pedido
     @PostMapping("/pedidos")
     public ResponseEntity<PedidoResponseDTO> crear(@Valid @RequestBody PedidoCreateDTO peticion) {
         PedidoResponseDTO creado = pedidoServicio.crearPedido(peticion);
@@ -46,6 +47,7 @@ public class PedidoController {
         return ResponseEntity.created(ubicacion).body(creado);
     }
 
+    // Lista pedidos con filtros y paginación
     @GetMapping("/pedidos")
     public Page<PedidoResponseDTO> listar(
             @RequestParam(required = false) String estado,
@@ -56,11 +58,13 @@ public class PedidoController {
         return pedidoServicio.listarPedidos(estado, desde, hasta, pageable);
     }
 
+    // Busca un pedido por su ID
     @GetMapping("/pedidos/{id}")
     public PedidoResponseDTO buscarPorId(@PathVariable Integer id) {
         return pedidoServicio.buscarPedidoPorId(id);
     }
 
+    // Cambia el estado de un pedido.
     @PatchMapping("/pedidos/{id}/estado")
     public PedidoResponseDTO cambiarEstado(
             @PathVariable Integer id,
@@ -69,6 +73,7 @@ public class PedidoController {
         return pedidoServicio.cambiarEstado(id, peticion);
     }
 
+    // Consulta las ventas de un día
     @GetMapping("/informes/ventas-dia")
     public VentasDiaDTO ventasDia(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fecha
@@ -76,6 +81,7 @@ public class PedidoController {
         return pedidoServicio.consultarVentasDia(fecha);
     }
 
+    // Lista los productos más vendidos
     @GetMapping("/informes/productos-ranking")
     public List<ProductoRankingDTO> productosMasVendidos(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,

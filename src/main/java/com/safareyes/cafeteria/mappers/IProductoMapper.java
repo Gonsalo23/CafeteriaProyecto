@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
 @Mapper(componentModel = "spring")
 public interface IProductoMapper {
 
+    // Convierte la solicitud en entidad
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "disponible", constant = "true")
     @Mapping(target = "activo", constant = "true")
@@ -22,10 +23,12 @@ public interface IProductoMapper {
     @Mapping(target = "alergenos", ignore = true)
     Producto toEntity(ProductoCreateDTO dto);
 
+    // Convierte el producto a su respuesta
     @Mapping(target = "categoriaNombre", source = "categoria.nombre")
     @Mapping(target = "alergenos", expression = "java(mapAlergenos(producto.getAlergenos()))")
     ProductoResponseDTO toResponseDTO(Producto producto);
 
+    // Actualiza la entidad con los datos recibidos
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "disponible", ignore = true)
     @Mapping(target = "activo", ignore = true)
@@ -33,6 +36,7 @@ public interface IProductoMapper {
     @Mapping(target = "alergenos", ignore = true)
     void updateEntityFromDTO(ProductoUpdateDTO dto, @MappingTarget Producto producto);
 
+    // Extrae los nombres de los alérgenos
     default List<String> mapAlergenos(List<Alergeno> alergenos) {
         if (alergenos == null) return List.of();
         return alergenos.stream().map(Alergeno::getNombre).collect(Collectors.toList());

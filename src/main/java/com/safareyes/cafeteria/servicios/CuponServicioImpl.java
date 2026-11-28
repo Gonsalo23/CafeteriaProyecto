@@ -34,6 +34,7 @@ public class CuponServicioImpl implements ICuponServicio {
     private final IPedidoRepositorio pedidoRepositorio;
     private final ICuponMapper cuponMapper;
 
+    // Crea un cupón tras validar sus datos.
     @Override
     @Transactional
     public CuponResponseDTO crearCupon(CuponCreateDTO peticion) {
@@ -61,6 +62,7 @@ public class CuponServicioImpl implements ICuponServicio {
         return cuponMapper.toResponse(guardado);
     }
 
+    // Valida un cupón y calcula el total descontado.
     @Override
     public CuponValidacionResponseDTO validarCupon(CuponValidarDTO peticion) {
         Cupon cupon = cuponRepositorio.findByCodigoIgnoreCase(peticion.codigo().trim())
@@ -82,6 +84,7 @@ public class CuponServicioImpl implements ICuponServicio {
                 cupon, true, descuento, total, "Cupón válido.");
     }
 
+    // Devuelve el motivo por el que el cupón no es válido.
     private String obtenerMotivoInvalidez(Cupon cupon, CuponValidarDTO peticion, BigDecimal subtotal) {
         LocalDateTime ahora = LocalDateTime.now(ZONA_CAFETERIA);
         if (!Boolean.TRUE.equals(cupon.getActivo())) {
@@ -106,6 +109,7 @@ public class CuponServicioImpl implements ICuponServicio {
         return null;
     }
 
+    // Calcula el descuento según el tipo de cupón.
     private BigDecimal calcularDescuento(Cupon cupon, BigDecimal subtotal) {
         if (cupon.getValor() == null || cupon.getValor().signum() < 0) {
             throw new ReglaNegocioException("El cupón tiene un valor de descuento no válido.");

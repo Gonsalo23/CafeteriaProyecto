@@ -19,8 +19,10 @@ import java.util.Optional;
 
 @Repository
 
+// Consulta y gestiona pedidos e informes
 public interface IPedidoRepositorio extends JpaRepository<Pedido, Integer>, JpaSpecificationExecutor<Pedido> {
 
+    // Calcula el siguiente turno del día
     @Query(value = """
             select coalesce(max(numero_turno), 0) + 1
             from cafeteria.pedido
@@ -31,6 +33,7 @@ public interface IPedidoRepositorio extends JpaRepository<Pedido, Integer>, JpaS
             @Param("fin") LocalDateTime fin
     );
 
+    // Cuenta usos no cancelados de un cupón
     @Query("""
             select count(p)
             from Pedido p
@@ -39,7 +42,8 @@ public interface IPedidoRepositorio extends JpaRepository<Pedido, Integer>, JpaS
             """)
     long countUsosActivosDeCupon(@Param("cuponId") Integer cuponId);
 
-    static Specification<Pedido> filtros(String estado, LocalDateTime desde, LocalDateTime hastaExclusivo) {
+            // Filtra pedidos por estado y fechas
+            static Specification<Pedido> filtros(String estado, LocalDateTime desde, LocalDateTime hastaExclusivo) {
         Specification<Pedido> specification =
                 (root, query, criteriaBuilder) -> criteriaBuilder.conjunction();
 
@@ -62,10 +66,12 @@ public interface IPedidoRepositorio extends JpaRepository<Pedido, Integer>, JpaS
         return specification;
     }
 
+    // Resume ventas por hora
     @Query(nativeQuery = true, value = "select extract(hour from pe.fecha) as hora, sum(dp.cantidad * dp.precio) as ventas from cafeteria.pedido pe join cafeteria.detalle_pedido dp on dp.id_pedido = pe.id where pe.estado = 'entregado' group by hora order by hora")
 
     List<VentasHoraDTO> ventasPorHora();
 
+    // Resume ventas y desglose de IVA de un día
     @Query(nativeQuery = true, value = """
             select count(distinct pe.id) as num_pedidos,
                    coalesce(sum(dp.cantidad * dp.precio), 0) as total,
@@ -89,6 +95,7 @@ public interface IPedidoRepositorio extends JpaRepository<Pedido, Integer>, JpaS
 
     Optional<Pedido> findById(Integer id);
 
+    // Obtiene las líneas de un pedido
     @Query(value = """
             select dp.id_producto as "productoId",
                    p.nombre as "productoNombre",

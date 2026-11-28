@@ -11,12 +11,15 @@ import java.math.BigDecimal;
 
 @Mapper(componentModel = "spring")
 public interface ICuponMapper {
+    // Convierte la solicitud en entidad
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "activo", ignore = true)
     Cupon toEntity(CuponCreateDTO peticion);
 
+    // Convierte el cupón a su respuesta
     CuponResponseDTO toResponse(Cupon cupon);
 
+    // Construye la respuesta de validación
     @Mapping(target = "codigo", source = "cupon.codigo")
     @Mapping(target = "valido", source = "valido")
     @Mapping(target = "descuentoAplicado", source = "descuento")

@@ -29,6 +29,7 @@ public class ProductoServicioImpl implements IProductoServicio, ICategoriaServic
     private final IAlergenoRepositorio alergenoRepo;
     private final IProductoMapper productoMapper;
 
+    // Inicializa los repositorios y el mapper
     public ProductoServicioImpl(IProductoRepositorio productoRepo,
                                 ICategoriaRepositorio categoriaRepo,
                                 IAlergenoRepositorio alergenoRepo,
@@ -39,6 +40,7 @@ public class ProductoServicioImpl implements IProductoServicio, ICategoriaServic
         this.productoMapper = productoMapper;
     }
 
+    // Busca un producto activo por ID
     @Override
     @Transactional(readOnly = true)
     public ProductoResponseDTO buscarProductoPorId(Integer id) {
@@ -48,6 +50,7 @@ public class ProductoServicioImpl implements IProductoServicio, ICategoriaServic
         return productoMapper.toResponseDTO(producto);
     }
 
+    // Lista productos con filtros y paginación
     @Override
     @Transactional(readOnly = true)
     public Page<ProductoResponseDTO> listarProductos(
@@ -64,12 +67,14 @@ public class ProductoServicioImpl implements IProductoServicio, ICategoriaServic
         ).map(productoMapper::toResponseDTO);
     }
 
+    // Lista categorías aplicando filtros
     @Override
     @Transactional(readOnly = true)
     public List<ICategoriaRepositorio.CategoriaResumen> listarCategorias(Integer id, Boolean disponibilidad) {
         return categoriaRepo.listarConCantidadProductosActivos(id, disponibilidad);
     }
 
+    // Actualiza la disponibilidad de una categoría
     @Override
     @Transactional
     public void cambiarDisponibilidadCategoria(Integer id, Boolean disponibilidad) {
@@ -79,6 +84,7 @@ public class ProductoServicioImpl implements IProductoServicio, ICategoriaServic
         categoriaRepo.save(categoria);
     }
 
+    // Crea un producto y asocia sus alérgenos
     @Override
     @Transactional
     public ProductoResponseDTO crearProducto(ProductoCreateDTO dto) {
@@ -110,6 +116,7 @@ public class ProductoServicioImpl implements IProductoServicio, ICategoriaServic
         return productoMapper.toResponseDTO(productoRepo.save(producto));
     }
 
+    // Actualiza un producto y sus alérgenos
     @Override
     @Transactional
     public ProductoResponseDTO actualizarProducto(Integer id, ProductoUpdateDTO dto) {
@@ -136,6 +143,7 @@ public class ProductoServicioImpl implements IProductoServicio, ICategoriaServic
         return productoMapper.toResponseDTO(productoRepo.save(producto));
     }
 
+    // Cambia la disponibilidad del producto
     @Override
     @Transactional
     public void cambiarDisponibilidad(Integer id, Boolean disponible) {
@@ -145,6 +153,7 @@ public class ProductoServicioImpl implements IProductoServicio, ICategoriaServic
         productoRepo.save(producto);
     }
 
+    // Da de baja lógica al producto
     @Override
     @Transactional
     public void bajaLogica(Integer id) {

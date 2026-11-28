@@ -47,6 +47,7 @@ public class PedidoServicioImpl implements IPedidoServicio {
     private final IDescuentoRepositorio descuentoRepo;
     private final IPedidoMapper pedidoMapper;
 
+    // Inicializa los repositorios y el mapper
     public PedidoServicioImpl(
             IPedidoRepositorio pedidoRepo,
             IProductoRepositorio productoRepo,
@@ -63,6 +64,7 @@ public class PedidoServicioImpl implements IPedidoServicio {
         this.pedidoMapper = pedidoMapper;
     }
 
+    // Lista pedidos filtrados y paginados
     @Override
     @Transactional(readOnly = true)
     public Page<PedidoResponseDTO> listarPedidos(
@@ -81,6 +83,7 @@ public class PedidoServicioImpl implements IPedidoServicio {
         ).map(pedidoMapper::toResponseDTO);
     }
 
+    // Busca un pedido y carga sus líneas
     @Override
     @Transactional(readOnly = true)
     public PedidoResponseDTO buscarPedidoPorId(Integer id) {
@@ -90,6 +93,7 @@ public class PedidoServicioImpl implements IPedidoServicio {
         return pedidoMapper.toResponseDTO(pedido, lineas);
     }
 
+    // Valida y guarda un pedido con sus productos y descuento
     @Override
     @Transactional
     public PedidoResponseDTO crearPedido(PedidoCreateDTO peticion) {
@@ -180,6 +184,7 @@ public class PedidoServicioImpl implements IPedidoServicio {
         return pedidoMapper.toResponseDTO(guardado, lineas);
     }
 
+    // Cambia el estado si la transición está permitida
     @Override
     @Transactional
     public PedidoResponseDTO cambiarEstado(Integer id, PedidoEstadoDTO peticion) {
@@ -199,12 +204,14 @@ public class PedidoServicioImpl implements IPedidoServicio {
         return pedidoMapper.toResponseDTO(pedido, lineas);
     }
 
+    // Consulta las ventas de un día
     @Override
     @Transactional(readOnly = true)
     public VentasDiaDTO consultarVentasDia(LocalDate fecha) {
         return pedidoRepo.ventasDia(fecha.atStartOfDay(), fecha.plusDays(1).atStartOfDay());
     }
 
+    // Consulta el ranking de productos vendidos en un periodo
     @Override
     @Transactional(readOnly = true)
     public java.util.List<ProductoRankingDTO> consultarProductosMasVendidos(
@@ -219,6 +226,7 @@ public class PedidoServicioImpl implements IPedidoServicio {
         );
     }
 
+    // Busca el cupón y comprueba sus condiciones de uso
     private Cupon buscarYValidarCupon(
             String codigo,
             Cliente cliente,
@@ -255,6 +263,7 @@ public class PedidoServicioImpl implements IPedidoServicio {
         return cupon;
     }
 
+    // Calcula el importe descontado
     private BigDecimal calcularDescuento(Cupon cupon, BigDecimal subtotal) {
         if (cupon.getValor() == null || cupon.getValor().signum() < 0) {
             throw new ReglaNegocioException("El cupón no tiene un valor de descuento válido.");
@@ -268,6 +277,7 @@ public class PedidoServicioImpl implements IPedidoServicio {
         return importe.min(subtotal).setScale(2, RoundingMode.HALF_UP);
     }
 
+    // Comprueba si el cambio de estado es válido
     private boolean transicionPermitida(String estadoActual, String estadoNuevo) {
         return switch (estadoActual) {
             case "pendiente" -> estadoNuevo.equals("en_preparacion") || estadoNuevo.equals("cancelado");

@@ -24,6 +24,7 @@ public class ProductoController {
 
     private final IProductoServicio productoServicio;
 
+    // Lista productos con filtros y paginación
     @GetMapping
     public Page<ProductoResponseDTO> listar(
             @RequestParam(required = false) Integer categoriaId,
@@ -38,21 +39,25 @@ public class ProductoController {
         );
     }
 
+    // Busca un producto por su ID
     @GetMapping("/{id}")
     public ProductoResponseDTO buscarPorId(@PathVariable Integer id) {
         return productoServicio.buscarProductoPorId(id);
     }
 
+    // Crea un producto
     @PostMapping
     public ResponseEntity<ProductoResponseDTO> crear(@Valid @RequestBody ProductoCreateDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(productoServicio.crearProducto(dto));
     }
 
+    // Actualiza un producto
     @PutMapping("/{id}")
     public ResponseEntity<ProductoResponseDTO> actualizar(@PathVariable Integer id, @Valid @RequestBody ProductoUpdateDTO dto) {
         return ResponseEntity.ok(productoServicio.actualizarProducto(id, dto));
     }
 
+    // Cambia la disponibilidad del producto
     @PatchMapping("/{id}/disponibilidad")
     public ResponseEntity<Void> cambiarDisponibilidad(@PathVariable Integer id, @Valid @RequestBody ProductoDisponibilidadDTO dto) {
         if (dto.disponible() == null || !dto.disponible().isBoolean()) {
@@ -65,6 +70,7 @@ public class ProductoController {
         return ResponseEntity.noContent().build();
     }
 
+    // Da de baja un producto
     @PatchMapping("/{id}")
     public ResponseEntity<Void> darDeBaja(@PathVariable Integer id) {
         productoServicio.bajaLogica(id);
