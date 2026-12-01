@@ -195,6 +195,45 @@ Las rutas de esta lista reflejan las anotaciones actuales del código.
   [IPedidoRepositorio.java](src/main/java/com/safareyes/cafeteria/repositorios/IPedidoRepositorio.java), [ICuponMapper.java](src/main/java/com/safareyes/cafeteria/mappers/ICuponMapper.java),
   [Cupon.java](src/main/java/com/safareyes/cafeteria/modelos/Cupon.java), [Pedido.java](src/main/java/com/safareyes/cafeteria/modelos/Pedido.java).
 
+## Autenticación
+
+### Login
+
+- **HTTP:** `POST /auth/login`.
+- **Controlador:** [AuthController.java](src/main/java/com/safareyes/cafeteria/controladores/AuthController.java).
+- **Entrada:** [LoginRequest.java](src/main/java/com/safareyes/cafeteria/dtos/request/LoginRequest.java).
+- **Salida:** [TokenResponse.java](src/main/java/com/safareyes/cafeteria/dtos/response/TokenResponse.java) con JWT Bearer.
+- **Seguridad:** [UsuarioDetails.java](src/main/java/com/safareyes/cafeteria/seguridad/UsuarioDetails.java),
+  [UsuarioDetailsService.java](src/main/java/com/safareyes/cafeteria/seguridad/UsuarioDetailsService.java),
+  [JwtService.java](src/main/java/com/safareyes/cafeteria/seguridad/JwtService.java).
+
+### Registro público
+
+- **HTTP:** `POST /auth/registro`.
+- **Controlador/servicio:** [AuthController.java](src/main/java/com/safareyes/cafeteria/controladores/AuthController.java),
+  [AuthServicio.java](src/main/java/com/safareyes/cafeteria/servicios/AuthServicio.java).
+- **Entrada/salida:** [RegistroRequest.java](src/main/java/com/safareyes/cafeteria/dtos/request/RegistroRequest.java),
+  [UsuarioResponse.java](src/main/java/com/safareyes/cafeteria/dtos/response/UsuarioResponse.java).
+- **Regla:** asigna siempre el rol `cliente`, guarda la contraseña codificada y crea el registro relacionado en `cliente`.
+
+### Registro de prueba (solo perfil `dev`)
+
+- **HTTP:** `POST /auth/registro-test`.
+- **Controlador:** [AuthPruebasController.java](src/main/java/com/safareyes/cafeteria/controladores/AuthPruebasController.java).
+- **Entrada:** [RegistroPruebaRequest.java](src/main/java/com/safareyes/cafeteria/dtos/request/RegistroPruebaRequest.java).
+- **Regla:** permite roles de prueba `cliente`, `admin`, `barista`; solo se registra con `SPRING_PROFILES_ACTIVE=dev`.
+
+### Validación del token
+
+- **Filtro/configuración:** [JwtAuthenticationFilter.java](src/main/java/com/safareyes/cafeteria/seguridad/JwtAuthenticationFilter.java),
+  [SeguridadConfig.java](src/main/java/com/safareyes/cafeteria/config/SeguridadConfig.java),
+  [JwtAuthenticationEntryPoint.java](src/main/java/com/safareyes/cafeteria/seguridad/JwtAuthenticationEntryPoint.java).
+- **Servicio/repositorio/modelo:** [AuthServicio.java](src/main/java/com/safareyes/cafeteria/servicios/AuthServicio.java),
+  [IUsuarioRepositorio.java](src/main/java/com/safareyes/cafeteria/repositorios/IUsuarioRepositorio.java),
+  [Usuario.java](src/main/java/com/safareyes/cafeteria/modelos/Usuario.java).
+- **Configuración:** la clave JWT se proporciona en `JWT_SECRET` (mínimo 32 bytes).
+- **Base de datos existente:** aplicar una vez [MIGRACION_AUTH.sql](MIGRACION_AUTH.sql).
+
 ## Informes
 
 ### Endpoint 15 — Consultar ventas de un día
