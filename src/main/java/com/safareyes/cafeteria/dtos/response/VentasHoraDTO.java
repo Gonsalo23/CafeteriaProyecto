@@ -10,6 +10,8 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class VentasHoraDTO {
 
+    // Hora del registro
     private BigDecimal hora;
+    // Ventas de esa hora
     private BigDecimal ventas;
 }

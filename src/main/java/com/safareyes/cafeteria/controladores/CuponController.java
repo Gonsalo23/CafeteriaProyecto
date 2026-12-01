@@ -18,6 +18,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 public class CuponController {
     private final ICuponServicio cuponServicio;
 
+    // Crea un cupón
     @PostMapping("/cupones")
     public ResponseEntity<CuponResponseDTO> crear(@Valid @RequestBody CuponCreateDTO peticion) {
         CuponResponseDTO creado = cuponServicio.crearCupon(peticion);
@@ -28,6 +29,7 @@ public class CuponController {
         return ResponseEntity.created(ubicacion).body(creado);
     }
 
+    // Valida un cupón
     @PostMapping("/cupones/validar")
     public CuponValidacionResponseDTO validar(@Valid @RequestBody CuponValidarDTO peticion) {
         return cuponServicio.validarCupon(peticion);

@@ -10,8 +10,10 @@ import java.util.List;
 
 @Repository
 
+// Consulta y gestiona las categorías
 public interface ICategoriaRepositorio extends JpaRepository<Categoria, Integer> {
 
+    // Lista categorías con su cantidad de productos activos
     @Query("""
             select c.id as id,
                    c.nombre as nombre,
@@ -29,9 +31,13 @@ public interface ICategoriaRepositorio extends JpaRepository<Categoria, Integer>
     );
 
     interface CategoriaResumen {
+        // Devuelve el ID de la categoría
         Integer getId();
+        // Devuelve el nombre de la categoría
         String getNombre();
+        // Devuelve su disponibilidad
         Boolean getDisponibilidad();
+        // Devuelve cuántos productos activos tiene
         Long getProductosActivos();
     }
 }

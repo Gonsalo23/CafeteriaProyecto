@@ -23,6 +23,7 @@ public class CategoriaController {
 
     private final ICategoriaServicio categoriaServicio;
 
+    // Lista categorías filtradas
     @GetMapping
     public List<ICategoriaRepositorio.CategoriaResumen> listar(
             @RequestParam(required = false) Integer id,
@@ -31,6 +32,7 @@ public class CategoriaController {
         return categoriaServicio.listarCategorias(id, disponibilidad);
     }
 
+    // Cambia la disponibilidad de una categoría
     @PatchMapping("/{id}/disponibilidad")
     public ResponseEntity<Void> cambiarDisponibilidad(
             @PathVariable Integer id,

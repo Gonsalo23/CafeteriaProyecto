@@ -6,8 +6,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.authentication.DisabledException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -20,32 +18,6 @@ import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class GlobalErrorController {
-    @ExceptionHandler(DisabledException.class)
-    public ProblemDetail cuentaDesactivada(
-            DisabledException e,
-            HttpServletRequest request
-    ) {
-        return construir(
-                HttpStatus.FORBIDDEN,
-                "Cuenta desactivada",
-                "Esta cuenta está desactivada.",
-                request
-        );
-    }
-
-    @ExceptionHandler(BadCredentialsException.class)
-    public ProblemDetail credencialesIncorrectas(
-            BadCredentialsException e,
-            HttpServletRequest request
-    ) {
-        return construir(
-                HttpStatus.UNAUTHORIZED,
-                "Credenciales incorrectas",
-                "El email o la contraseña no son correctos.",
-                request
-        );
-    }
-
     @ExceptionHandler(RecursoNoEncontradoException.class)
     public ProblemDetail recursoNoEncontrado(
             RecursoNoEncontradoException e,

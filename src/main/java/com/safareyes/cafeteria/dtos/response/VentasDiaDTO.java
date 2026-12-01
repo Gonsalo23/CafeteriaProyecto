@@ -10,9 +10,13 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class VentasDiaDTO {
 
+    // Cantidad de pedidos
     private Long numPedidos;
+    // Importe total vendido
     private BigDecimal total;
+    // Base antes de IVA
     private BigDecimal base;
+    // IVA total
     private BigDecimal iva;
 
 }

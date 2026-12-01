@@ -16,7 +16,9 @@ import java.util.List;
 @Repository
 
 
+// Consulta productos y sus estadísticas de ventas
 public interface IProductoRepositorio extends JpaRepository<Producto, Integer>, JpaSpecificationExecutor<Producto> {
+    // Filtra productos por categoría, nombre, precio y disponibilidad
     static Specification<Producto> filtros(
             Integer categoriaId,
             String nombre,
@@ -62,10 +64,12 @@ public interface IProductoRepositorio extends JpaRepository<Producto, Integer>, 
         return specification;
     }
 
-    // EndPoint7
+
+    // Busca productos activos de una categoría
     public List<Producto> findByCategoria_IdAndActivoTrue(Integer categoriaId);
 
 
+    // Obtiene los cinco productos más vendidos
     @Query(nativeQuery = true, value = ("select p.nombre, sum(dp.cantidad) as total_vendido from producto p join detalle_pedido dp on dp.id_producto = p.id join pedido pe on pe.id = dp.id_pedido where pe.estado = 'entregado' group by p.id, p.nombre order by total_vendido desc limit 5;"))
     List<ProductoRankingDTO> rankingProductosMasVendidos();
 
@@ -83,15 +87,16 @@ public interface IProductoRepositorio extends JpaRepository<Producto, Integer>, 
             limit :limite
             """, nativeQuery = true)
 
+    // Clasifica los más vendidos entre dos fechas
     List<ProductoRankingDTO> rankingProductosMasVendidosEntreFechas(
             @Param("desde") LocalDateTime desde,
             @Param("hastaExclusivo") LocalDateTime hastaExclusivo,
             @Param("limite") int limite
     );
 
+    // Busca un producto por ID
     public Producto findProductoById(Integer id);
 
 
 }
-
 

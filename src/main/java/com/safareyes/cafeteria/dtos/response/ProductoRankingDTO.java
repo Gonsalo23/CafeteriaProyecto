@@ -7,6 +7,8 @@ import lombok.Data;
 @AllArgsConstructor
 public class ProductoRankingDTO {
 
+    // Nombre del producto
     private String nombre;
+    // Unidades vendidas
     private Long totalVendido;
 }
