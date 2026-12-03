@@ -141,3 +141,11 @@ build/
 /mvnw
 /mvnw.cmd
 /pom.xml
+!/src/
+!/src/main/
+!/src/main/java/
+!/src/main/java/com/
+!/src/main/java/com/safareyes/
+!/src/main/java/com/safareyes/cafeteria/
+!/src/main/java/com/safareyes/cafeteria/seguridad/
+!/src/main/java/com/safareyes/cafeteria/seguridad/JwtAccessDeniedHandler.java

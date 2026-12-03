@@ -7,26 +7,8 @@
     <option name="selectedModelId" value="ensemble" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f33d56a9-08ca-4681-8e60-76fa583181a3" name="Changes" comment="Avance con security">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
+    <list default="true" id="f33d56a9-08ca-4681-8e60-76fa583181a3" name="Changes" comment="Avances con security 2">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/DICCIONARIO_ENDPOINTS.md" beforeDir="false" afterPath="$PROJECT_DIR$/DICCIONARIO_ENDPOINTS.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/config/SeguridadConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/config/SeguridadConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/AuthController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/AuthPruebasController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/AuthPruebasController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/CategoriaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/CategoriaController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/CuponController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/CuponController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/PedidoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/PedidoController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/ProductoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/ProductoController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/dtos/request/PedidoCreateDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/dtos/request/PedidoCreateDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/repositorios/IClienteRepositorio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/repositorios/IClienteRepositorio.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/repositorios/IPedidoRepositorio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/repositorios/IPedidoRepositorio.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/IPedidoServicio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/IPedidoServicio.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/PedidoServicioImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/PedidoServicioImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/IClienteRepositorio.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/IClienteRepositorio.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/IPedidoRepositorio.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/IPedidoRepositorio.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/IProductoRepositorio.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/IProductoRepositorio.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -88,61 +70,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.3753457160051519" />
-      <entry key="MS500" value="2.3741287657803785" />
-      <entry key="S2" value="3.9463239043257734" />
-      <entry key="S5" value="5.241418466567657" />
-      <entry key="S10" value="5.983705974917362" />
-      <entry key="S30" value="6.718495221119328" />
-      <entry key="S60" value="7.333229757676896" />
-      <entry key="M2" value="8.583043078765794" />
-      <entry key="M5" value="13.809049597205501" />
-      <entry key="M10" value="20.72516188939971" />
-      <entry key="M15" value="24.939647965825184" />
-      <entry key="M30" value="31.52947165004273" />
-      <entry key="H1" value="41.473924543768184" />
-      <entry key="H2" value="63.70030283766984" />
-      <entry key="H4" value="115.45375113612121" />
-      <entry key="D1" value="513.4606205550224" />
-      <entry key="W1" value="771.5154010822184" />
+      <entry key="MS100" value="1.00000417439919" />
+      <entry key="MS500" value="1.083968964107581" />
+      <entry key="S2" value="1.5383065929153328" />
+      <entry key="S5" value="1.7805700426327276" />
+      <entry key="S10" value="1.8834987507816452" />
+      <entry key="S30" value="1.9595522907964469" />
+      <entry key="S60" value="1.9795673998232317" />
+      <entry key="M2" value="1.9897309734585615" />
+      <entry key="M5" value="1.9958796660433382" />
+      <entry key="M10" value="1.9980934902955299" />
+      <entry key="M15" value="2.0081945619600563" />
+      <entry key="M30" value="2.6169375380866726" />
+      <entry key="H1" value="7.80435059265889" />
+      <entry key="H2" value="25.830902144422012" />
+      <entry key="H4" value="72.61688875993279" />
+      <entry key="D1" value="475.06843549498836" />
+      <entry key="W1" value="764.5376482567813" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.3009814981467688E-89" />
-      <entry key="S2" value="6.005759461979599E-23" />
-      <entry key="S5" value="1.2968917054274432E-9" />
-      <entry key="S10" value="3.881329684259262E-5" />
-      <entry key="S30" value="0.05535303976572773" />
-      <entry key="S60" value="0.39654542912437185" />
-      <entry key="M2" value="1.2391825135421126" />
-      <entry key="M5" value="3.879711055680263" />
-      <entry key="M10" value="6.973188677363897" />
-      <entry key="M15" value="8.803373049619017" />
-      <entry key="M30" value="11.507854632335809" />
-      <entry key="H1" value="13.516538825494234" />
-      <entry key="H2" value="15.714730538563737" />
-      <entry key="H4" value="30.16027560071926" />
-      <entry key="D1" value="219.05150072071118" />
-      <entry key="W1" value="345.8424702785353" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="1.414190146937E-312" />
+      <entry key="S30" value="1.835061258992985E-104" />
+      <entry key="S60" value="2.2832186004127668E-52" />
+      <entry key="M2" value="2.97346307086858E-26" />
+      <entry key="M5" value="2.1920491694966595E-10" />
+      <entry key="M10" value="5.2415154571419E-5" />
+      <entry key="M15" value="0.003378050015888171" />
+      <entry key="M30" value="0.22542540161440347" />
+      <entry key="H1" value="1.8917761183352322" />
+      <entry key="H2" value="5.879075801261864" />
+      <entry key="H4" value="18.447451038277332" />
+      <entry key="D1" value="201.81947695837218" />
+      <entry key="W1" value="341.8180690779295" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.7286441333428298" />
-      <entry key="MS500" value="2.183305206441265" />
-      <entry key="S2" value="3.8928686850529344" />
-      <entry key="S5" value="5.21897660063533" />
-      <entry key="S10" value="5.972243947716804" />
-      <entry key="S30" value="6.766575776764852" />
-      <entry key="S60" value="7.715370420653782" />
-      <entry key="M2" value="9.79620266439195" />
-      <entry key="M5" value="17.6371804328169" />
-      <entry key="M10" value="27.644614839291766" />
-      <entry key="M15" value="33.695687607219156" />
-      <entry key="M30" value="43.00476168435057" />
-      <entry key="H1" value="54.97078172938968" />
-      <entry key="H2" value="79.40381477554581" />
-      <entry key="H4" value="145.60614179477085" />
-      <entry key="D1" value="732.506055149209" />
-      <entry key="W1" value="1117.3565361633287" />
+      <entry key="MS100" value="0.9726580674610318" />
+      <entry key="MS500" value="1.073689701300366" />
+      <entry key="S2" value="1.529142371818827" />
+      <entry key="S5" value="1.7754840645600591" />
+      <entry key="S10" value="1.8806532130158866" />
+      <entry key="S30" value="1.9585291717452695" />
+      <entry key="S60" value="1.9790460172991025" />
+      <entry key="M2" value="1.9894677877108387" />
+      <entry key="M5" value="1.9957737882633142" />
+      <entry key="M10" value="1.998092461501019" />
+      <entry key="M15" value="2.011519066586986" />
+      <entry key="M30" value="2.8417073348409017" />
+      <entry key="H1" value="9.693363212654317" />
+      <entry key="H2" value="31.705776500145124" />
+      <entry key="H4" value="91.05951478066456" />
+      <entry key="D1" value="676.8823231589924" />
+      <entry key="W1" value="1106.3543976216117" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -296,7 +278,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Todo lo demas tablas (me quedan algunos)" />
     <MESSAGE value="tabla usuario y descuento" />
     <MESSAGE value="Repositorios" />
     <MESSAGE value="Retoques clases" />
@@ -321,6 +302,7 @@
     <MESSAGE value="DICCIONARIO_ENDPOINTS.md -&gt; Diccionario de cada EndPoint" />
     <MESSAGE value="validation cupones" />
     <MESSAGE value="Excepciones arreglos" />
-    <option name="LAST_COMMIT_MESSAGE" value="Excepciones arreglos" />
+    <MESSAGE value="Avances con security 2" />
+    <option name="LAST_COMMIT_MESSAGE" value="Avances con security 2" />
   </component>
 </project>
