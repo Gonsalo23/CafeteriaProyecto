@@ -13,12 +13,13 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.validation.annotation.Validated;
@@ -38,10 +39,17 @@ public class PedidoController {
 
     // Crea un pedido
     @PostMapping("/pedidos")
-    public ResponseEntity<PedidoResponseDTO> crear(@Valid @RequestBody PedidoCreateDTO peticion) {
-        PedidoResponseDTO creado = pedidoServicio.crearPedido(peticion);
-        var ubicacion = ServletUriComponentsBuilder.fromCurrentContextPath()
-                .path("/pedidos/{id}")
+    @PreAuthorize("hasAnyRole('CLIENTE', 'BARISTA')")
+    public ResponseEntity<PedidoResponseDTO> crear(
+            @Valid @RequestBody PedidoCreateDTO peticion,
+            Authentication autenticacion
+    ) {
+        boolean esBarista = autenticacion.getAuthorities().stream()
+                .anyMatch(authority -> authority.getAuthority().equals("ROLE_BARISTA"));
+        PedidoResponseDTO creado = pedidoServicio.crearPedido(
+                peticion, autenticacion.getName(), esBarista);
+        var ubicacion = ServletUriComponentsBuilder.fromCurrentRequestUri()
+                .path("/{id}")
                 .buildAndExpand(creado.id())
                 .toUri();
         return ResponseEntity.created(ubicacion).body(creado);
@@ -49,23 +57,34 @@ public class PedidoController {
 
     // Lista pedidos con filtros y paginación
     @GetMapping("/pedidos")
+    @PreAuthorize("hasAnyRole('CLIENTE', 'BARISTA', 'ADMIN')")
     public Page<PedidoResponseDTO> listar(
             @RequestParam(required = false) String estado,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta,
-            @PageableDefault(size = 10, sort = "fecha", direction = Sort.Direction.DESC) Pageable pageable
+            @PageableDefault(size = 10, sort = "fecha", direction = Sort.Direction.DESC) Pageable pageable,
+            Authentication autenticacion
     ) {
-        return pedidoServicio.listarPedidos(estado, desde, hasta, pageable);
+        boolean accesoGlobal = autenticacion.getAuthorities().stream()
+                .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN")
+                        || authority.getAuthority().equals("ROLE_BARISTA"));
+        return pedidoServicio.listarPedidos(
+                estado, desde, hasta, pageable, autenticacion.getName(), accesoGlobal);
     }
 
     // Busca un pedido por su ID
     @GetMapping("/pedidos/{id}")
-    public PedidoResponseDTO buscarPorId(@PathVariable Integer id) {
-        return pedidoServicio.buscarPedidoPorId(id);
+    @PreAuthorize("hasAnyRole('CLIENTE', 'BARISTA', 'ADMIN')")
+    public PedidoResponseDTO buscarPorId(@PathVariable Integer id, Authentication autenticacion) {
+        boolean accesoGlobal = autenticacion.getAuthorities().stream()
+                .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN")
+                        || authority.getAuthority().equals("ROLE_BARISTA"));
+        return pedidoServicio.buscarPedidoPorId(id, autenticacion.getName(), accesoGlobal);
     }
 
     // Cambia el estado de un pedido.
     @PatchMapping("/pedidos/{id}/estado")
+    @PreAuthorize("hasAnyRole('ADMIN', 'BARISTA')")
     public PedidoResponseDTO cambiarEstado(
             @PathVariable Integer id,
             @Valid @RequestBody PedidoEstadoDTO peticion
@@ -75,6 +94,7 @@ public class PedidoController {
 
     // Consulta las ventas de un día
     @GetMapping("/informes/ventas-dia")
+    @PreAuthorize("hasRole('ADMIN')")
     public VentasDiaDTO ventasDia(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fecha
     ) {
@@ -83,6 +103,7 @@ public class PedidoController {
 
     // Lista los productos más vendidos
     @GetMapping("/informes/productos-ranking")
+    @PreAuthorize("hasRole('ADMIN')")
     public List<ProductoRankingDTO> productosMasVendidos(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta,

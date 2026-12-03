@@ -3,11 +3,25 @@
 Referencia de los endpoints implementados y de los archivos Java relacionados.
 Las rutas de esta lista reflejan las anotaciones actuales del código.
 
-> **Prefijo de API:** las rutas reflejan las anotaciones actuales. El controlador
-> de categorías admite `/api/v1/categorias` y mantiene `/categorias` como alias.
-> Los demás controladores aún no tienen el prefijo `/api/v1`.
+> Las rutas no llevan prefijo `/api/v1`.
+
+## Matriz de seguridad
+
+- `GET /productos/**` y `GET /categorias/**`: públicos (`permitAll`).
+- Productos: alta, edición y baja lógica para `ADMIN`; disponibilidad para
+  `ADMIN` y `BARISTA`.
+- Categorías: cambio de disponibilidad para `ADMIN` y `BARISTA`.
+- Pedidos: crear para `CLIENTE` y `BARISTA`; lectura para los tres roles, con
+  pedidos propios únicamente para `CLIENTE`; cambio de estado para `ADMIN` y
+  `BARISTA`.
+- Cupones: creación para `ADMIN`; validación para cualquier rol autenticado.
+- Informes: solo `ADMIN`. Login y registro son públicos.
 
 ## Productos
+
+- **Seguridad:** listar y consultar productos son públicos (`permitAll`). Crear,
+  actualizar y dar de baja requiere `ADMIN`; cambiar disponibilidad requiere
+  `ADMIN` o `BARISTA`.
 
 ### Endpoint 1 — Listar productos
 
@@ -77,19 +91,20 @@ Las rutas de esta lista reflejan las anotaciones actuales del código.
 
 ### Endpoint 6 — Dar de baja un producto
 
-- **HTTP:** `PATCH /productos/{id}`
-- **Controlador:** [ProductoController.java](src/main/java/com/safareyes/cafeteria/controladores/ProductoController.java) — método `darDeBaja`.
+- **HTTP:** `DELETE /productos/{id}`.
+- **Controlador:** [ProductoController.java](src/main/java/com/safareyes/cafeteria/controladores/ProductoController.java) — método `eliminar`.
 - **Servicio:** [IProductoServicio.java](src/main/java/com/safareyes/cafeteria/servicios/IProductoServicio.java),
   [ProductoServicioImpl.java](src/main/java/com/safareyes/cafeteria/servicios/ProductoServicioImpl.java) — método `bajaLogica`.
 - **Acceso a datos/modelo:** [IProductoRepositorio.java](src/main/java/com/safareyes/cafeteria/repositorios/IProductoRepositorio.java),
   [Producto.java](src/main/java/com/safareyes/cafeteria/modelos/Producto.java) — cambia `activo` a `false`; no elimina la fila.
 - **Respuesta:** `204 No Content`. No requiere body.
+- **Seguridad:** requiere rol `ADMIN`. `PATCH /productos/{id}` se conserva como alias de compatibilidad.
 
 ## Categorías
 
 ### Endpoint 7 — Listar categorías
 
-- **HTTP:** `GET /api/v1/categorias` (también disponible como `GET /categorias`).
+- **HTTP:** `GET /categorias`.
 - **Controlador:** [CategoriaController.java](src/main/java/com/safareyes/cafeteria/controladores/CategoriaController.java) — método `listar`.
 - **Servicio:** [ICategoriaServicio.java](src/main/java/com/safareyes/cafeteria/servicios/ICategoriaServicio.java),
   [ProductoServicioImpl.java](src/main/java/com/safareyes/cafeteria/servicios/ProductoServicioImpl.java) — método `listarCategorias`.
@@ -102,8 +117,7 @@ Las rutas de esta lista reflejan las anotaciones actuales del código.
 
 ### Endpoint 8 — Cambiar disponibilidad de categoría
 
-- **HTTP:** `PATCH /api/v1/categorias/{id}/disponibilidad` (también disponible
-  bajo `/categorias/{id}/disponibilidad`).
+- **HTTP:** `PATCH /categorias/{id}/disponibilidad`.
 - **Controlador:** [CategoriaController.java](src/main/java/com/safareyes/cafeteria/controladores/CategoriaController.java) —
   método `cambiarDisponibilidad`.
 - **Entrada:** [CategoriaDisponibilidadDTO.java](src/main/java/com/safareyes/cafeteria/dtos/request/CategoriaDisponibilidadDTO.java), con el campo
@@ -116,6 +130,12 @@ Las rutas de esta lista reflejan las anotaciones actuales del código.
 - **Respuesta:** `204 No Content`.
 
 ## Pedidos
+
+- **Seguridad:** crear permite `CLIENTE` y `BARISTA`; listar y consultar permite
+  `CLIENTE`, `BARISTA` y `ADMIN`; cambiar estado permite `BARISTA` y `ADMIN`.
+  Un cliente solo consulta pedidos asociados a su usuario autenticado; `BARISTA`
+  y `ADMIN` pueden consultar todos. Al crear, el cliente se asocia desde el JWT,
+  no desde el `clienteId` enviado por el cliente.
 
 ### Endpoint 9 — Crear pedido
 
@@ -170,6 +190,9 @@ Las rutas de esta lista reflejan las anotaciones actuales del código.
 - **Salida:** [PedidoResponseDTO.java](src/main/java/com/safareyes/cafeteria/dtos/response/PedidoResponseDTO.java).
 
 ## Cupones
+
+- **Seguridad:** crear cupones requiere `ADMIN`; validarlos requiere un JWT de
+  `CLIENTE`, `BARISTA` o `ADMIN`.
 
 ### Endpoint 13 — Crear cupón
 
@@ -235,6 +258,8 @@ Las rutas de esta lista reflejan las anotaciones actuales del código.
 - **Base de datos existente:** aplicar una vez [MIGRACION_AUTH.sql](MIGRACION_AUTH.sql).
 
 ## Informes
+
+- **Seguridad:** los informes requieren el rol `ADMIN`.
 
 ### Endpoint 15 — Consultar ventas de un día
 

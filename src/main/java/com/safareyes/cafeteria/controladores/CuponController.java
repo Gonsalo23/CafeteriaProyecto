@@ -8,6 +8,7 @@ import com.safareyes.cafeteria.servicios.ICuponServicio;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,10 +21,11 @@ public class CuponController {
 
     // Crea un cupón
     @PostMapping("/cupones")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<CuponResponseDTO> crear(@Valid @RequestBody CuponCreateDTO peticion) {
         CuponResponseDTO creado = cuponServicio.crearCupon(peticion);
-        var ubicacion = ServletUriComponentsBuilder.fromCurrentContextPath()
-                .path("/cupones/{id}")
+        var ubicacion = ServletUriComponentsBuilder.fromCurrentRequestUri()
+                .path("/{id}")
                 .buildAndExpand(creado.id())
                 .toUri();
         return ResponseEntity.created(ubicacion).body(creado);
@@ -31,6 +33,7 @@ public class CuponController {
 
     // Valida un cupón
     @PostMapping("/cupones/validar")
+    @PreAuthorize("hasAnyRole('CLIENTE', 'ADMIN', 'BARISTA')")
     public CuponValidacionResponseDTO validar(@Valid @RequestBody CuponValidarDTO peticion) {
         return cuponServicio.validarCupon(peticion);
     }

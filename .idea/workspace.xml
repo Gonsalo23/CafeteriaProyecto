@@ -7,17 +7,26 @@
     <option name="selectedModelId" value="ensemble" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f33d56a9-08ca-4681-8e60-76fa583181a3" name="Changes" comment="Excepciones arreglos">
+    <list default="true" id="f33d56a9-08ca-4681-8e60-76fa583181a3" name="Changes" comment="Avance con security">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/DICCIONARIO_ENDPOINTS.md" beforeDir="false" afterPath="$PROJECT_DIR$/DICCIONARIO_ENDPOINTS.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/config/SeguridadConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/config/SeguridadConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/AuthController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/AuthPruebasController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/AuthPruebasController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/CategoriaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/CategoriaController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/GlobalErrorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/GlobalErrorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/CuponController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/CuponController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/PedidoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/PedidoController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/ProductoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/ProductoController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/dtos/request/ProductoDisponibilidadDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/dtos/request/ProductoDisponibilidadDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/repositorios/ICategoriaRepositorio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/repositorios/ICategoriaRepositorio.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/ICategoriaServicio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/ICategoriaServicio.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/ProductoServicioImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/ProductoServicioImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/ICategoriaRepositorio.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/ICategoriaRepositorio.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/dtos/request/PedidoCreateDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/dtos/request/PedidoCreateDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/repositorios/IClienteRepositorio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/repositorios/IClienteRepositorio.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/repositorios/IPedidoRepositorio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/repositorios/IPedidoRepositorio.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/IPedidoServicio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/IPedidoServicio.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/PedidoServicioImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/PedidoServicioImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/IClienteRepositorio.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/IClienteRepositorio.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/IPedidoRepositorio.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/IPedidoRepositorio.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/IProductoRepositorio.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/safareyes/cafeteria/repositorios/IProductoRepositorio.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,61 +88,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0254747165266804" />
-      <entry key="MS500" value="1.6800651757783815" />
-      <entry key="S2" value="3.0981694272823703" />
-      <entry key="S5" value="4.32753902326143" />
-      <entry key="S10" value="5.034047940788628" />
-      <entry key="S30" value="5.7376855166678995" />
-      <entry key="S60" value="6.343847477275442" />
-      <entry key="M2" value="7.589396938531568" />
-      <entry key="M5" value="12.813341618487694" />
-      <entry key="M10" value="19.72846633924164" />
-      <entry key="M15" value="23.94232154446909" />
-      <entry key="M30" value="30.53117636735406" />
-      <entry key="H1" value="40.475054527894336" />
-      <entry key="H2" value="62.70117809072725" />
-      <entry key="H4" value="114.45454998111465" />
-      <entry key="D1" value="512.4612166843272" />
-      <entry key="W1" value="770.5155291273412" />
+      <entry key="MS100" value="1.3753457160051519" />
+      <entry key="MS500" value="2.3741287657803785" />
+      <entry key="S2" value="3.9463239043257734" />
+      <entry key="S5" value="5.241418466567657" />
+      <entry key="S10" value="5.983705974917362" />
+      <entry key="S30" value="6.718495221119328" />
+      <entry key="S60" value="7.333229757676896" />
+      <entry key="M2" value="8.583043078765794" />
+      <entry key="M5" value="13.809049597205501" />
+      <entry key="M10" value="20.72516188939971" />
+      <entry key="M15" value="24.939647965825184" />
+      <entry key="M30" value="31.52947165004273" />
+      <entry key="H1" value="41.473924543768184" />
+      <entry key="H2" value="63.70030283766984" />
+      <entry key="H4" value="115.45375113612121" />
+      <entry key="D1" value="513.4606205550224" />
+      <entry key="W1" value="771.5154010822184" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.590632380166409E-89" />
-      <entry key="S2" value="6.315279974954057E-23" />
-      <entry key="S5" value="1.3232246495882987E-9" />
-      <entry key="S10" value="3.920536203962373E-5" />
-      <entry key="S30" value="0.05553879513519855" />
-      <entry key="S60" value="0.39721024128745874" />
-      <entry key="M2" value="1.2402208291409378" />
-      <entry key="M5" value="3.881011058642495" />
-      <entry key="M10" value="6.974356858003014" />
-      <entry key="M15" value="8.804356209864872" />
-      <entry key="M30" value="11.508497212699886" />
-      <entry key="H1" value="13.516916191279378" />
-      <entry key="H2" value="15.7149499053822" />
-      <entry key="H4" value="30.16048610832539" />
-      <entry key="D1" value="219.051755536425" />
-      <entry key="W1" value="345.842527751029" />
+      <entry key="MS500" value="1.3009814981467688E-89" />
+      <entry key="S2" value="6.005759461979599E-23" />
+      <entry key="S5" value="1.2968917054274432E-9" />
+      <entry key="S10" value="3.881329684259262E-5" />
+      <entry key="S30" value="0.05535303976572773" />
+      <entry key="S60" value="0.39654542912437185" />
+      <entry key="M2" value="1.2391825135421126" />
+      <entry key="M5" value="3.879711055680263" />
+      <entry key="M10" value="6.973188677363897" />
+      <entry key="M15" value="8.803373049619017" />
+      <entry key="M30" value="11.507854632335809" />
+      <entry key="H1" value="13.516538825494234" />
+      <entry key="H2" value="15.714730538563737" />
+      <entry key="H4" value="30.16027560071926" />
+      <entry key="D1" value="219.05150072071118" />
+      <entry key="W1" value="345.8424702785353" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9907144379884468" />
-      <entry key="MS500" value="1.669396883889887" />
-      <entry key="S2" value="3.093496552347277" />
-      <entry key="S5" value="4.3249461421369055" />
-      <entry key="S10" value="5.032571443460736" />
-      <entry key="S30" value="5.789283252068556" />
-      <entry key="S60" value="6.728305312148302" />
-      <entry key="M2" value="8.804410938737766" />
-      <entry key="M5" value="16.643090250965475" />
-      <entry key="M10" value="26.64924599231591" />
-      <entry key="M15" value="32.6994507398645" />
-      <entry key="M30" value="42.007163002085555" />
-      <entry key="H1" value="53.972316448630686" />
-      <entry key="H2" value="78.40492319812923" />
-      <entry key="H4" value="144.60715807196783" />
-      <entry key="D1" value="731.5069072504396" />
-      <entry key="W1" value="1116.3567218469043" />
+      <entry key="MS100" value="0.7286441333428298" />
+      <entry key="MS500" value="2.183305206441265" />
+      <entry key="S2" value="3.8928686850529344" />
+      <entry key="S5" value="5.21897660063533" />
+      <entry key="S10" value="5.972243947716804" />
+      <entry key="S30" value="6.766575776764852" />
+      <entry key="S60" value="7.715370420653782" />
+      <entry key="M2" value="9.79620266439195" />
+      <entry key="M5" value="17.6371804328169" />
+      <entry key="M10" value="27.644614839291766" />
+      <entry key="M15" value="33.695687607219156" />
+      <entry key="M30" value="43.00476168435057" />
+      <entry key="H1" value="54.97078172938968" />
+      <entry key="H2" value="79.40381477554581" />
+      <entry key="H4" value="145.60614179477085" />
+      <entry key="D1" value="732.506055149209" />
+      <entry key="W1" value="1117.3565361633287" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -169,43 +178,43 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;JUnit.CafeteriaApplicationTests.contextLoads.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CafeteriaApplicationTests.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Spring Boot.CafeteriaApplication.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
-    &quot;database.data.extractors.current.export.id&quot;: &quot;Comma-separated (CSV)_id&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;junie.plugin.stays.banner.dismissed&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/daw/Escritorio/Ejercicios JavaScript&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Global Libraries&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "JUnit.CafeteriaApplicationTests.contextLoads.executor": "Run",
+    "JUnit.CafeteriaApplicationTests.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.CafeteriaApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
+    "git-widget-placeholder": "master",
+    "junie.onboarding.icon.badge.shown": "true",
+    "junie.plugin.stays.banner.dismissed": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/daw/Escritorio/Ejercicios JavaScript/Pr0yectoAngularCafeteria",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Global Libraries",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected="Spring Boot.CafeteriaApplication">
     <configuration name="CafeteriaApplicationTests.contextLoads" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Cafeteria" />
@@ -235,6 +244,7 @@
         <env name="DB_SCHEMA" value="Cafeteria" />
         <env name="DB_URL" value="jdbc:postgresql://localhost:5432/postgres?currentSchema=Cafeteria" />
         <env name="DB_USER" value="postgres" />
+        <env name="JWT_SECRET" value="sSXrCMoHAZChBle1moN+pIaxKCiv3E7M+gYhh4qr5J4=" />
       </envs>
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
       <module name="Cafeteria" />

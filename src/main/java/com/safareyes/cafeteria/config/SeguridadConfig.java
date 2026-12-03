@@ -8,7 +8,9 @@ import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -26,6 +28,7 @@ import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 
 @Configuration
+@EnableMethodSecurity
 public class SeguridadConfig {
 
     @Bean
@@ -62,23 +65,49 @@ public class SeguridadConfig {
             HttpSecurity http,
             UserDetailsService userDetailsService,
             JwtService jwtService,
-            com.safareyes.cafeteria.seguridad.JwtAuthenticationEntryPoint puntoEntrada
+            com.safareyes.cafeteria.seguridad.JwtAuthenticationEntryPoint puntoEntrada,
+            com.safareyes.cafeteria.seguridad.JwtAccessDeniedHandler accesoDenegado
     ) throws Exception {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(autorizacion -> autorizacion
-                        .requestMatchers("/api/v1/auth/**", "/auth/**").permitAll()
-                        .requestMatchers(
-                                "/pedidos",
-                                "/pedidos/**",
-                                "/api/v1/pedidos",
-                                "/api/v1/pedidos/**"
-                        ).authenticated()
-                        .anyRequest().permitAll())
+                        .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/productos", "/productos/**",
+                                "/categorias", "/categorias/**")
+                        .permitAll()
+                        .requestMatchers(HttpMethod.POST, "/productos")
+                        .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/productos/**")
+                        .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/productos/**")
+                        .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH,
+                                "/productos/*/disponibilidad",
+                                "/categorias/*/disponibilidad")
+                        .hasAnyRole("ADMIN", "BARISTA")
+                        .requestMatchers(HttpMethod.PATCH, "/productos/**")
+                        .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/categorias/**")
+                        .hasAnyRole("ADMIN", "BARISTA")
+                        .requestMatchers(HttpMethod.POST, "/pedidos")
+                        .hasAnyRole("CLIENTE", "BARISTA")
+                        .requestMatchers(HttpMethod.GET, "/pedidos", "/pedidos/**")
+                        .hasAnyRole("CLIENTE", "BARISTA", "ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/pedidos/**")
+                        .hasAnyRole("ADMIN", "BARISTA")
+                        .requestMatchers(HttpMethod.POST, "/cupones")
+                        .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/cupones/validar")
+                        .hasAnyRole("CLIENTE", "BARISTA", "ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/informes/**")
+                        .hasRole("ADMIN")
+                        .anyRequest().denyAll())
                 .exceptionHandling(excepciones -> excepciones
-                        .authenticationEntryPoint(puntoEntrada))
+                        .authenticationEntryPoint(puntoEntrada)
+                        .accessDeniedHandler(accesoDenegado))
                 .addFilterBefore(
                         new com.safareyes.cafeteria.seguridad.JwtAuthenticationFilter(
                                 jwtService, userDetailsService),

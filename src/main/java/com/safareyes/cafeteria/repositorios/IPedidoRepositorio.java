@@ -43,7 +43,12 @@ public interface IPedidoRepositorio extends JpaRepository<Pedido, Integer>, JpaS
     long countUsosActivosDeCupon(@Param("cuponId") Integer cuponId);
 
             // Filtra pedidos por estado y fechas
-            static Specification<Pedido> filtros(String estado, LocalDateTime desde, LocalDateTime hastaExclusivo) {
+    static Specification<Pedido> filtros(
+            String estado,
+            LocalDateTime desde,
+            LocalDateTime hastaExclusivo,
+            Integer clienteId
+    ) {
         Specification<Pedido> specification =
                 (root, query, criteriaBuilder) -> criteriaBuilder.conjunction();
 
@@ -61,6 +66,11 @@ public interface IPedidoRepositorio extends JpaRepository<Pedido, Integer>, JpaS
         if (hastaExclusivo != null) {
             specification = specification.and((root, query, criteriaBuilder) ->
                     criteriaBuilder.lessThan(root.get("fecha"), hastaExclusivo));
+        }
+
+        if (clienteId != null) {
+            specification = specification.and((root, query, criteriaBuilder) ->
+                    criteriaBuilder.equal(root.get("cliente").get("id"), clienteId));
         }
 
         return specification;

@@ -23,8 +23,10 @@ import com.safareyes.cafeteria.repositorios.IProductoRepositorio;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -71,13 +73,17 @@ public class PedidoServicioImpl implements IPedidoServicio {
             String estado,
             LocalDate desde,
             LocalDate hasta,
-            Pageable pageable
+            Pageable pageable,
+            String emailUsuario,
+            boolean accesoGlobal
     ) {
+        Integer clienteId = accesoGlobal ? null : clienteActual(emailUsuario).getId();
         return pedidoRepo.findAll(
                 IPedidoRepositorio.filtros(
                         estado,
                         desde == null ? null : desde.atStartOfDay(),
-                        hasta == null ? null : hasta.plusDays(1).atStartOfDay()
+                        hasta == null ? null : hasta.plusDays(1).atStartOfDay(),
+                        clienteId
                 ),
                 pageable
         ).map(pedidoMapper::toResponseDTO);
@@ -86,9 +92,18 @@ public class PedidoServicioImpl implements IPedidoServicio {
     // Busca un pedido y carga sus líneas
     @Override
     @Transactional(readOnly = true)
-    public PedidoResponseDTO buscarPedidoPorId(Integer id) {
+    public PedidoResponseDTO buscarPedidoPorId(Integer id, String emailUsuario, boolean accesoGlobal) {
         var pedido = pedidoRepo.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Pedido no encontrado con ID: " + id));
+        if (!accesoGlobal) {
+            Integer clienteId = clienteActual(emailUsuario).getId();
+            if (pedido.getCliente() == null || !clienteId.equals(pedido.getCliente().getId())) {
+                throw new ResponseStatusException(
+                        HttpStatus.FORBIDDEN,
+                        "No tienes permiso para consultar este pedido."
+                );
+            }
+        }
         var lineas = pedidoMapper.toLineaResponseDTO(pedidoRepo.buscarLineasPorPedidoId(id));
         return pedidoMapper.toResponseDTO(pedido, lineas);
     }
@@ -96,7 +111,11 @@ public class PedidoServicioImpl implements IPedidoServicio {
     // Valida y guarda un pedido con sus productos y descuento
     @Override
     @Transactional
-    public PedidoResponseDTO crearPedido(PedidoCreateDTO peticion) {
+    public PedidoResponseDTO crearPedido(
+            PedidoCreateDTO peticion,
+            String emailUsuario,
+            boolean esBarista
+    ) {
         if (peticion.dniSocio() != null && !peticion.dniSocio().isBlank()) {
             throw new ReglaNegocioException(
                     "El descuento FitZone no está disponible hasta integrar su servicio de validación."
@@ -120,11 +139,16 @@ public class PedidoServicioImpl implements IPedidoServicio {
         }
 
         LocalDateTime ahora = LocalDateTime.now(ZONA_CAFETERIA);
-        Cliente cliente = peticion.clienteId() == null
-                ? null
-                : clienteRepo.findById(peticion.clienteId())
-                        .orElseThrow(() -> new RecursoNoEncontradoException(
-                                "Cliente no encontrado con ID: " + peticion.clienteId()));
+        Cliente cliente;
+        if (esBarista) {
+            cliente = peticion.clienteId() == null
+                    ? null
+                    : clienteRepo.findById(peticion.clienteId())
+                            .orElseThrow(() -> new RecursoNoEncontradoException(
+                                    "Cliente no encontrado con ID: " + peticion.clienteId()));
+        } else {
+            cliente = clienteActual(emailUsuario);
+        }
 
         BigDecimal subtotal = BigDecimal.ZERO;
         Map<Integer, BigDecimal> preciosPorProducto = new LinkedHashMap<>();
@@ -182,6 +206,13 @@ public class PedidoServicioImpl implements IPedidoServicio {
         log.info("Pedido creado: id={} turno={}", guardado.getId(), guardado.getNumeroTurno());
         var lineas = pedidoMapper.toLineaResponseDTO(pedidoRepo.buscarLineasPorPedidoId(guardado.getId()));
         return pedidoMapper.toResponseDTO(guardado, lineas);
+    }
+
+    private Cliente clienteActual(String emailUsuario) {
+        return clienteRepo.findByUsuario_EmailIgnoreCase(emailUsuario)
+                .orElseThrow(() -> new RecursoNoEncontradoException(
+                        "No existe un cliente asociado al usuario autenticado."
+                ));
     }
 
     // Cambia el estado si la transición está permitida

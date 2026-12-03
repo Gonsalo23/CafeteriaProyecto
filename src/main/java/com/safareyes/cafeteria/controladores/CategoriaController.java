@@ -6,6 +6,7 @@ import com.safareyes.cafeteria.servicios.ICategoriaServicio;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -17,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping({"/api/v1/categorias", "/categorias"})
+@RequestMapping("/categorias")
 @RequiredArgsConstructor
 public class CategoriaController {
 
@@ -34,6 +35,7 @@ public class CategoriaController {
 
     // Cambia la disponibilidad de una categoría
     @PatchMapping("/{id}/disponibilidad")
+    @PreAuthorize("hasAnyRole('ADMIN', 'BARISTA')")
     public ResponseEntity<Void> cambiarDisponibilidad(
             @PathVariable Integer id,
             @Valid @RequestBody CategoriaDisponibilidadDTO dto

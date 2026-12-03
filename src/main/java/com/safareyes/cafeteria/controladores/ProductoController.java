@@ -12,6 +12,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.*;
 
@@ -47,18 +48,21 @@ public class ProductoController {
 
     // Crea un producto
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ProductoResponseDTO> crear(@Valid @RequestBody ProductoCreateDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(productoServicio.crearProducto(dto));
     }
 
     // Actualiza un producto
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ProductoResponseDTO> actualizar(@PathVariable Integer id, @Valid @RequestBody ProductoUpdateDTO dto) {
         return ResponseEntity.ok(productoServicio.actualizarProducto(id, dto));
     }
 
     // Cambia la disponibilidad del producto
     @PatchMapping("/{id}/disponibilidad")
+    @PreAuthorize("hasAnyRole('ADMIN', 'BARISTA')")
     public ResponseEntity<Void> cambiarDisponibilidad(@PathVariable Integer id, @Valid @RequestBody ProductoDisponibilidadDTO dto) {
         if (dto.disponible() == null || !dto.disponible().isBoolean()) {
             throw new ResponseStatusException(
@@ -71,7 +75,16 @@ public class ProductoController {
     }
 
     // Da de baja un producto
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
+        productoServicio.bajaLogica(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    // Ruta de compatibilidad; la ruta REST canónica es DELETE /{id}.
     @PatchMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> darDeBaja(@PathVariable Integer id) {
         productoServicio.bajaLogica(id);
         return ResponseEntity.noContent().build();

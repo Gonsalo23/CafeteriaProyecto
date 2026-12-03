@@ -22,7 +22,7 @@ public class AuthPruebasController {
         this.authServicio = authServicio;
     }
 
-    @PostMapping({"/api/v1/auth/registro-test", "/auth/registro-test"})
+    @PostMapping("/auth/registro-test")
     @ResponseStatus(HttpStatus.CREATED)
     public UsuarioResponse registroPruebas(@Valid @RequestBody RegistroPruebaRequest peticion) {
         RegistroRequest registro = new RegistroRequest(

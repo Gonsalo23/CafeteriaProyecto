@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 import java.util.List;
 
 public record PedidoCreateDTO(
-        // Cliente asociado, si existe
+        // Solo el personal puede indicar el cliente; para CLIENTE se usa el usuario del JWT.
         @Positive(message = "El ID del cliente debe ser positivo")
         Integer clienteId,
         // Código de descuento opcional

@@ -12,13 +12,16 @@ import java.time.LocalDate;
 
 public interface IPedidoServicio {
     // Lista pedidos con filtros y paginación
-    Page<PedidoResponseDTO> listarPedidos(String estado, LocalDate desde, LocalDate hasta, Pageable pageable);
+    Page<PedidoResponseDTO> listarPedidos(
+            String estado, LocalDate desde, LocalDate hasta, Pageable pageable,
+            String emailUsuario, boolean accesoGlobal
+    );
 
     // Busca un pedido por ID
-    PedidoResponseDTO buscarPedidoPorId(Integer id);
+    PedidoResponseDTO buscarPedidoPorId(Integer id, String emailUsuario, boolean accesoGlobal);
 
     // Crea un pedido
-    PedidoResponseDTO crearPedido(PedidoCreateDTO peticion);
+    PedidoResponseDTO crearPedido(PedidoCreateDTO peticion, String emailUsuario, boolean esBarista);
 
     // Actualiza el estado de un pedido
     PedidoResponseDTO cambiarEstado(Integer id, PedidoEstadoDTO peticion);
