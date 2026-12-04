@@ -149,3 +149,6 @@ build/
 !/src/main/java/com/safareyes/cafeteria/
 !/src/main/java/com/safareyes/cafeteria/seguridad/
 !/src/main/java/com/safareyes/cafeteria/seguridad/JwtAccessDeniedHandler.java
+!/src/main/java/com/safareyes/cafeteria/validaciones/
+!/src/main/java/com/safareyes/cafeteria/validaciones/DniEspanol.java
+!/src/main/java/com/safareyes/cafeteria/validaciones/DniEspanolValidator.java

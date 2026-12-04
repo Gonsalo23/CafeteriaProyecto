@@ -3,6 +3,7 @@ package com.safareyes.cafeteria.dtos.request;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import com.safareyes.cafeteria.validaciones.DniEspanol;
 
 public record RegistroPruebaRequest(
         @NotBlank(message = "El nombre es obligatorio")
@@ -18,6 +19,8 @@ public record RegistroPruebaRequest(
         @NotBlank(message = "El rol es obligatorio")
         @Pattern(regexp = "(?i)cliente|admin|barista",
                 message = "El rol debe ser cliente, admin o barista")
-        String rol
+        String rol,
+        @DniEspanol
+        String dni
 ) {
 }

@@ -237,7 +237,10 @@ Las rutas de esta lista reflejan las anotaciones actuales del código.
   [AuthServicio.java](src/main/java/com/safareyes/cafeteria/servicios/AuthServicio.java).
 - **Entrada/salida:** [RegistroRequest.java](src/main/java/com/safareyes/cafeteria/dtos/request/RegistroRequest.java),
   [UsuarioResponse.java](src/main/java/com/safareyes/cafeteria/dtos/response/UsuarioResponse.java).
-- **Regla:** asigna siempre el rol `cliente`, guarda la contraseña codificada y crea el registro relacionado en `cliente`.
+- **Entrada:** requiere nombre, email, contraseña y DNI español válido (con letra de control).
+- **Regla:** asigna siempre el rol `cliente`, guarda la contraseña codificada y crea el registro relacionado en `cliente`, incluido el DNI normalizado en mayúsculas.
+- **Validación DNI:** [DniEspanol.java](src/main/java/com/safareyes/cafeteria/validaciones/DniEspanol.java),
+  [DniEspanolValidator.java](src/main/java/com/safareyes/cafeteria/validaciones/DniEspanolValidator.java).
 
 ### Registro de prueba (solo perfil `dev`)
 

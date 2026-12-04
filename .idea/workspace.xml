@@ -7,7 +7,15 @@
     <option name="selectedModelId" value="ensemble" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f33d56a9-08ca-4681-8e60-76fa583181a3" name="Changes" comment="Pequeños ajustes para el front" />
+    <list default="true" id="f33d56a9-08ca-4681-8e60-76fa583181a3" name="Changes" comment="Pequeños ajustes para el front2">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/DICCIONARIO_ENDPOINTS.md" beforeDir="false" afterPath="$PROJECT_DIR$/DICCIONARIO_ENDPOINTS.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/AuthPruebasController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/controladores/AuthPruebasController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/dtos/request/RegistroPruebaRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/dtos/request/RegistroPruebaRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/dtos/request/RegistroRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/dtos/request/RegistroRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/AuthServicio.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/safareyes/cafeteria/servicios/AuthServicio.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -68,23 +76,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000009033" />
-      <entry key="MS500" value="1.0039277466985155" />
-      <entry key="S2" value="1.5035594679909572" />
-      <entry key="S5" value="3.9648577655327726" />
-      <entry key="S10" value="7.211464011885718" />
-      <entry key="S30" value="11.595306692823696" />
-      <entry key="S60" value="13.1677902785651" />
-      <entry key="M2" value="14.049310270894585" />
-      <entry key="M5" value="14.687075827428512" />
-      <entry key="M10" value="15.194739892077246" />
-      <entry key="M15" value="15.545655718825515" />
-      <entry key="M30" value="16.45345582986118" />
-      <entry key="H1" value="20.91336342805729" />
-      <entry key="H2" value="37.53077727913673" />
-      <entry key="H4" value="82.83624955111628" />
-      <entry key="D1" value="484.7149579295767" />
-      <entry key="W1" value="778.301004327948" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.000000000000004" />
+      <entry key="S10" value="1.0000002310153695" />
+      <entry key="S30" value="1.0368260143524801" />
+      <entry key="S60" value="1.7420772883170326" />
+      <entry key="M2" value="4.335209531355112" />
+      <entry key="M5" value="9.262711417072115" />
+      <entry key="M10" value="12.39690410290726" />
+      <entry key="M15" value="13.833293535759145" />
+      <entry key="M30" value="15.949328006775398" />
+      <entry key="H1" value="20.934537094926075" />
+      <entry key="H2" value="37.64195982949064" />
+      <entry key="H4" value="82.84949334698229" />
+      <entry key="D1" value="484.7478151442879" />
+      <entry key="W1" value="779.0789673029179" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -92,37 +100,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="1.2375512052614894E-118" />
-      <entry key="S60" value="1.87501091051665E-59" />
-      <entry key="M2" value="8.521002678342806E-30" />
-      <entry key="M5" value="8.389605748824177E-12" />
-      <entry key="M10" value="1.0254216944478563E-5" />
-      <entry key="M15" value="0.0011384042170736778" />
-      <entry key="M30" value="0.13086335860405876" />
-      <entry key="H1" value="1.4413761901629918" />
-      <entry key="H2" value="5.131718938779728" />
-      <entry key="H4" value="17.23507857174329" />
-      <entry key="D1" value="199.5457855636217" />
-      <entry key="W1" value="341.2652641121251" />
+      <entry key="S30" value="3.930390084041013E-121" />
+      <entry key="S60" value="1.0566716074647781E-60" />
+      <entry key="M2" value="2.022827370279279E-30" />
+      <entry key="M5" value="4.71985656096939E-12" />
+      <entry key="M10" value="7.691235782691131E-6" />
+      <entry key="M15" value="9.397786587001771E-4" />
+      <entry key="M30" value="0.11890020504323762" />
+      <entry key="H1" value="1.3739142070279844" />
+      <entry key="H2" value="5.010187713738934" />
+      <entry key="H4" value="17.02977206883468" />
+      <entry key="D1" value="199.14763555053568" />
+      <entry key="W1" value="341.16790650424826" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.972654947413158" />
-      <entry key="MS500" value="0.9983707991156257" />
-      <entry key="S2" value="1.5011514326441986" />
-      <entry key="S5" value="3.960994253426044" />
-      <entry key="S10" value="7.2073490309088815" />
-      <entry key="S30" value="11.592907790083181" />
-      <entry key="S60" value="13.166403694383437" />
-      <entry key="M2" value="14.048564272692772" />
-      <entry key="M5" value="14.686759950203426" />
-      <entry key="M10" value="15.194581463545507" />
-      <entry key="M15" value="15.546670073517667" />
-      <entry key="M30" value="16.583885334797937" />
-      <entry key="H1" value="22.352607364719056" />
-      <entry key="H2" value="42.65881550124528" />
-      <entry key="H4" value="100.06681352035076" />
-      <entry key="D1" value="684.2552160526132" />
-      <entry key="W1" value="1119.5649507019766" />
+      <entry key="MS100" value="0.9592641193252643" />
+      <entry key="MS500" value="0.9917167307382933" />
+      <entry key="S2" value="0.9979227189990506" />
+      <entry key="S5" value="0.999168569213611" />
+      <entry key="S10" value="0.9995844290447671" />
+      <entry key="S30" value="1.0366797757505015" />
+      <entry key="S60" value="1.741929834368628" />
+      <entry key="M2" value="4.334997779759594" />
+      <entry key="M5" value="9.262519846804494" />
+      <entry key="M10" value="12.396778341206625" />
+      <entry key="M15" value="13.834126287733783" />
+      <entry key="M30" value="16.06783170932347" />
+      <entry key="H1" value="22.30641769092286" />
+      <entry key="H2" value="42.64855341700015" />
+      <entry key="H4" value="99.87480430303053" />
+      <entry key="D1" value="683.8899342349031" />
+      <entry key="W1" value="1120.245556438123" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -276,7 +284,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Repositorios" />
     <MESSAGE value="Retoques clases" />
     <MESSAGE value="Retoques nm Producto" />
     <MESSAGE value="Querys de los cojones fallos por to laos" />
@@ -301,6 +308,7 @@
     <MESSAGE value="Excepciones arreglos" />
     <MESSAGE value="Avances con security 2" />
     <MESSAGE value="Pequeños ajustes para el front" />
-    <option name="LAST_COMMIT_MESSAGE" value="Pequeños ajustes para el front" />
+    <MESSAGE value="Pequeños ajustes para el front2" />
+    <option name="LAST_COMMIT_MESSAGE" value="Pequeños ajustes para el front2" />
   </component>
 </project>

@@ -3,6 +3,7 @@ package com.safareyes.cafeteria.servicios;
 import com.safareyes.cafeteria.dtos.request.RegistroRequest;
 import com.safareyes.cafeteria.dtos.response.UsuarioResponse;
 import com.safareyes.cafeteria.excepciones.ConflictoException;
+import com.safareyes.cafeteria.excepciones.ReglaNegocioException;
 import com.safareyes.cafeteria.modelos.Cliente;
 import com.safareyes.cafeteria.modelos.Usuario;
 import com.safareyes.cafeteria.repositorios.IClienteRepositorio;
@@ -48,9 +49,13 @@ public class AuthServicio {
                 .build());
 
         if ("cliente".equals(rol)) {
+            if (peticion.dni() == null || peticion.dni().isBlank()) {
+                throw new ReglaNegocioException("El DNI es obligatorio para registrar un cliente.");
+            }
             clienteRepositorio.save(Cliente.builder()
                     .nombre(usuario.getNombre())
                     .email(email)
+                    .dni(peticion.dni().trim().toUpperCase(Locale.ROOT))
                     .usuario(usuario)
                     .build());
         }

@@ -26,7 +26,7 @@ public class AuthPruebasController {
     @ResponseStatus(HttpStatus.CREATED)
     public UsuarioResponse registroPruebas(@Valid @RequestBody RegistroPruebaRequest peticion) {
         RegistroRequest registro = new RegistroRequest(
-                peticion.nombre(), peticion.email(), peticion.password());
+                peticion.nombre(), peticion.email(), peticion.password(), peticion.dni());
         return authServicio.registrar(registro, peticion.rol());
     }
 }
