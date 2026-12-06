@@ -19,6 +19,8 @@ public interface IProductoMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "disponible", constant = "true")
     @Mapping(target = "activo", constant = "true")
+    @Mapping(target = "iva", ignore = true)
+    @Mapping(target = "precio_iva", ignore = true)
     @Mapping(target = "categoria", ignore = true)
     @Mapping(target = "alergenos", ignore = true)
     Producto toEntity(ProductoCreateDTO dto);
@@ -32,6 +34,8 @@ public interface IProductoMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "disponible", ignore = true)
     @Mapping(target = "activo", ignore = true)
+    @Mapping(target = "iva", ignore = true)
+    @Mapping(target = "precio_iva", ignore = true)
     @Mapping(target = "categoria", ignore = true)
     @Mapping(target = "alergenos", ignore = true)
     void updateEntityFromDTO(ProductoUpdateDTO dto, @MappingTarget Producto producto);

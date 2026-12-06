@@ -7,7 +7,7 @@ Las rutas de esta lista reflejan las anotaciones actuales del código.
 
 ## Matriz de seguridad
 
-- `GET /productos/**` y `GET /categorias/**`: públicos (`permitAll`).
+- `GET /productos/**`, `GET /categorias/**` y `GET /alergenos/**`: públicos (`permitAll`).
 - Productos: alta, edición y baja lógica para `ADMIN`; disponibilidad para
   `ADMIN` y `BARISTA`.
 - Categorías: cambio de disponibilidad para `ADMIN` y `BARISTA`.
@@ -16,6 +16,14 @@ Las rutas de esta lista reflejan las anotaciones actuales del código.
   `BARISTA`.
 - Cupones: creación para `ADMIN`; validación para cualquier rol autenticado.
 - Informes: solo `ADMIN`. Login y registro son públicos.
+
+## Alérgenos
+
+- **Seguridad:** `GET /alergenos` es público para cargar los alérgenos al
+  consultar la carta o crear un producto desde administración.
+- **HTTP:** `GET /alergenos`
+- **Controlador:** [AlergenoController.java](src/main/java/com/safareyes/cafeteria/controladores/AlergenoController.java).
+- **Salida:** lista de alérgenos ordenada por nombre.
 
 ## Productos
 

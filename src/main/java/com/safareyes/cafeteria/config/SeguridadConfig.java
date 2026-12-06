@@ -78,7 +78,8 @@ public class SeguridadConfig {
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET,
                                 "/productos", "/productos/**",
-                                "/categorias", "/categorias/**")
+                                "/categorias", "/categorias/**",
+                                "/alergenos", "/alergenos/**")
                         .permitAll()
                         .requestMatchers(HttpMethod.POST, "/productos")
                         .hasRole("ADMIN")
