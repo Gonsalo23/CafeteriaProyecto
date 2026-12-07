@@ -107,6 +107,8 @@ public class SeguridadConfig {
                         .hasAnyRole("CLIENTE", "BARISTA", "ADMIN")
                         .requestMatchers(HttpMethod.GET, "/informes/**")
                         .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/informes/**")
+                        .hasRole("ADMIN")
                         .anyRequest().denyAll())
                 .exceptionHandling(excepciones -> excepciones
                         .authenticationEntryPoint(puntoEntrada)

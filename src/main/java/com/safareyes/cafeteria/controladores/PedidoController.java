@@ -93,7 +93,7 @@ public class PedidoController {
     }
 
     // Consulta las ventas de un día
-    @GetMapping("/informes/ventas-dia")
+    @GetMapping({"/informes/ventas-dia", "/api/v1/informes/ventas-dia"})
     @PreAuthorize("hasRole('ADMIN')")
     public VentasDiaDTO ventasDia(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fecha
@@ -102,7 +102,10 @@ public class PedidoController {
     }
 
     // Lista los productos más vendidos
-    @GetMapping("/informes/productos-ranking")
+    @GetMapping({
+            "/informes/productos-ranking",
+            "/api/v1/informes/productos-top"
+    })
     @PreAuthorize("hasRole('ADMIN')")
     public List<ProductoRankingDTO> productosMasVendidos(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
