@@ -197,7 +197,8 @@ INSERT INTO cafeteria.usuario (id, nombre, email, "contraseña", rol, activo) VA
 (7, 'Administrador', 'admin@cafeteria.local', '{bcrypt}$2b$10$3cBwOfwPDyyE/i0WK29sJe38XxnDIMcqim/bys3/171zQgsGLlziW', 'admin', true),
 (8, 'Pedro Barista', 'barista@cafeteria.local', '{bcrypt}$2b$10$41SrA1rIshwYhazIoSr2eO0XuwgoqgERa8w9uhQzusyFLaSzTJKnO', 'barista', true),
 (9, 'Lucia Barista', 'barista2@cafeteria.local', '{bcrypt}$2b$10$XZ/MpNaeNr/090ugY5mRvO3j8MXSKCTPN2uNo2tSNcr8zqSSPXpxm', 'barista', true),
-(10, 'Administrador', 'admin@admin.com', '{bcrypt}$2a$10$DLB1axdQOdh1BJH4FRuS6e6IVZcCX02G3MeYCdk7X.JV1PTpDiw6G', 'admin', true);
+(10, 'Administrador', 'admin@admin.com', '{bcrypt}$2a$10$DLB1axdQOdh1BJH4FRuS6e6IVZcCX02G3MeYCdk7X.JV1PTpDiw6G', 'admin', true),
+(11, 'Barista', 'barista@barista.com', '{bcrypt}$2a$10$x3IyUJ8YMuLNRlw.97ZzT.XYuqMGI7h793PCZOc.XWFV1ne4nuzsW', 'barista', true);
 
 -- CATEGORIAS
 INSERT INTO cafeteria.categoria (id, nombre, disponibilidad) VALUES
