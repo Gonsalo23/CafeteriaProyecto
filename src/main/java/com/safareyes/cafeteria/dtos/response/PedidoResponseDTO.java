@@ -2,6 +2,7 @@ package com.safareyes.cafeteria.dtos.response;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -18,6 +19,13 @@ public record PedidoResponseDTO(
         // Cliente asociado
         Integer clienteId,
         // Líneas incluidas
-        List<LineaPedidoResponseDTO> lineas
+        List<LineaPedidoResponseDTO> lineas,
+        
+        // --- Campos Financieros ---
+        BigDecimal subtotal,
+        BigDecimal importeDescuento,
+        BigDecimal baseImponible,
+        BigDecimal cuotaIva,
+        BigDecimal total
 ) {
 }
