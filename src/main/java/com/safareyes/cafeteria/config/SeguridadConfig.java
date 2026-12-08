@@ -99,6 +99,8 @@ public class SeguridadConfig {
                         .hasAnyRole("CLIENTE", "BARISTA")
                         .requestMatchers(HttpMethod.GET, "/pedidos", "/pedidos/**")
                         .hasAnyRole("CLIENTE", "BARISTA", "ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/usuarios/**")
+                        .hasAnyRole("CLIENTE", "BARISTA", "ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/pedidos/**")
                         .hasAnyRole("ADMIN", "BARISTA")
                         .requestMatchers(HttpMethod.POST, "/cupones")

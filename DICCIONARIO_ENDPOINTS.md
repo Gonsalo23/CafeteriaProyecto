@@ -226,7 +226,15 @@ Las rutas de esta lista reflejan las anotaciones actuales del código.
   [IPedidoRepositorio.java](src/main/java/com/safareyes/cafeteria/repositorios/IPedidoRepositorio.java), [ICuponMapper.java](src/main/java/com/safareyes/cafeteria/mappers/ICuponMapper.java),
   [Cupon.java](src/main/java/com/safareyes/cafeteria/modelos/Cupon.java), [Pedido.java](src/main/java/com/safareyes/cafeteria/modelos/Pedido.java).
 
-## Autenticación
+## Autenticación y Usuarios
+
+### Endpoint — Consultar usuario (Perfil)
+
+- **HTTP:** `GET /usuarios/{id}`
+- **Controlador:** [UsuarioController.java](src/main/java/com/safareyes/cafeteria/controladores/UsuarioController.java).
+- **Salida:** [UsuarioResponse.java](src/main/java/com/safareyes/cafeteria/dtos/response/UsuarioResponse.java).
+- **Seguridad:** Requiere cualquier rol autenticado (`CLIENTE`, `BARISTA`, `ADMIN`).
+- **Uso:** El frontend lo utiliza para cargar nombres de usuarios u otros datos del perfil.
 
 ### Login
 
