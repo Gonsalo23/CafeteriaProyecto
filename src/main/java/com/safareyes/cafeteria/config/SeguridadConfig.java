@@ -81,6 +81,8 @@ public class SeguridadConfig {
                                 "/categorias", "/categorias/**",
                                 "/alergenos", "/alergenos/**")
                         .permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/alergenos", "/api/v1/alergenos/**")
+                        .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/productos")
                         .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/productos/**")
