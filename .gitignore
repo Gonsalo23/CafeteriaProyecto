@@ -41,6 +41,14 @@ build/
 /src/main/java/com/safareyes/cafeteria/config/
 /src/main/java/com/safareyes/cafeteria/config/SeguridadConfig.java
 /src/main/java/com/safareyes/cafeteria/controladores/
+!/src/
+!/src/main/
+!/src/main/java/
+!/src/main/java/com/
+!/src/main/java/com/safareyes/
+!/src/main/java/com/safareyes/cafeteria/
+!/src/main/java/com/safareyes/cafeteria/controladores/
+!/src/main/java/com/safareyes/cafeteria/controladores/AlergenoController.java
 /src/main/java/com/safareyes/cafeteria/controladores/AuthController.java
 /src/main/java/com/safareyes/cafeteria/controladores/AuthPruebasController.java
 /src/main/java/com/safareyes/cafeteria/controladores/CategoriaController.java
